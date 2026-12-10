@@ -4,7 +4,7 @@ Quiz di Natale di Balticinum (Circolo ARCI Via d'Acqua, Pavia), ispirato ai riep
 
 Chiede un nome, fa 10 domande a risposta chiusa (calendario Balticinum, balfolk e due brani da riconoscere) e alla fine mostra il punteggio, la "danza dell'anno" e il calendario 2027.
 
-Prova: https://luca-zerosette.github.io/BalticinumWrapped/
+Prova: https://balticinum.github.io/BalticinumWrapped/
 
 ## File
 
