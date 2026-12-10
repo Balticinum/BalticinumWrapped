@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Balticinum Wrapped 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=Inter:wght@400;600;800&display=swap">
+<style>
+/* Layout: full-screen "story" stage, one screen at a time; each screen owns a flat bold color. Single committed look. */
+:root{
+  --ink:#121014; --paper:#fff7ea;
+  --orange:#ff5a2e; --lime:#c8f53a; --pink:#ff92cf; --cobalt:#2633d9; --green:#0f7a52; --red:#e0283c;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--f-body);font-size:16px;line-height:1.45;overflow-x:hidden}
+#stage{position:relative;min-height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:18px 28px;
+  background:var(--bg,var(--ink));color:var(--fg,var(--paper));transition:background .5s,color .5s;overflow:hidden}
+#stage::before,#stage::after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:0;transition:background .5s}
+#stage::before{width:340px;height:340px;right:-140px;top:-90px;background:var(--blob1,transparent)}
+#stage::after{width:260px;height:260px;left:-120px;bottom:-60px;background:var(--blob2,transparent)}
+.screen{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;gap:18px;animation:in .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.98)}}
+.bars{display:flex;gap:4px;position:relative;z-index:2;margin-bottom:14px}
+.bars i{flex:1;height:4px;border-radius:2px;background:currentColor;opacity:.25}
+.bars i.on{opacity:1}
+.brand{font-family:var(--f-display);font-weight:800;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+h1,h2{font-family:var(--f-display);font-weight:900;line-height:.95;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.8rem,14vw,4.3rem)}
+h2{font-size:clamp(1.6rem,7.5vw,2.3rem)}
+.lead{font-size:1.1rem;margin:0;max-width:32ch}
+.spacer{flex:1}
+.btn{font:inherit;font-weight:800;font-size:1.05rem;border:0;border-radius:999px;padding:16px 22px;cursor:pointer;background:var(--fg,var(--paper));color:var(--bg,var(--ink));width:100%}
+.btn.alt{background:transparent;color:inherit;border:2px solid currentColor}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn:active{transform:scale(.98)}
+input#name{font:inherit;font-family:var(--f-display);font-weight:800;font-size:1.6rem;background:transparent;border:0;border-bottom:4px solid currentColor;color:inherit;padding:8px 0;width:100%;border-radius:0}
+input#name::placeholder{color:inherit;opacity:.4}
+.err{font-weight:700}
+.qnum{font-family:var(--f-display);font-weight:800;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between}
+.tag{font-size:.7rem;padding:3px 10px;border-radius:999px;border:2px solid currentColor}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{font:inherit;font-weight:600;text-align:left;padding:14px 16px;border-radius:16px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--paper);color:var(--green);border-color:var(--paper)}
+.opt.wrong{background:var(--red);color:#fff;border-color:var(--red)}
+.opt.dim{opacity:.45}
+.play{font:inherit;font-weight:800;display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:999px;border:0;background:var(--fg,var(--paper));color:var(--bg,var(--ink));cursor:pointer;align-self:flex-start}
+.play .ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg,var(--ink));color:var(--fg,var(--paper));font-size:1rem}
+.eq{display:flex;gap:3px;align-items:flex-end;height:22px}
+.eq i{width:4px;height:6px;background:currentColor;border-radius:2px}
+.play.on .eq i{animation:eq .8s infinite ease-in-out alternate}
+.play.on .eq i:nth-child(2){animation-delay:.2s}.play.on .eq i:nth-child(3){animation-delay:.4s}.play.on .eq i:nth-child(4){animation-delay:.1s}.play.on .eq i:nth-child(5){animation-delay:.3s}
+@keyframes eq{to{height:22px}}
+.note{font-weight:600;margin:0;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.18)}
+.tapzone{cursor:pointer;user-select:none}
+.hint{font-size:.8rem;opacity:.7;text-align:center}
+.huge{font-family:var(--f-display);font-weight:900;font-size:clamp(6rem,38vw,10rem);line-height:.85;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.huge small{font-size:.3em;letter-spacing:0}
+.dance{font-family:var(--f-display);font-weight:900;font-size:clamp(2.6rem,13vw,4rem);line-height:.92;text-transform:uppercase;animation:zoom .8s cubic-bezier(.3,1.5,.5,1)}
+@keyframes zoom{from{transform:scale(.2) rotate(-8deg);opacity:0}}
+.cal{display:flex;flex-direction:column;gap:2px}
+.cal div{display:grid;grid-template-columns:4.4rem 1fr;gap:10px;padding:9px 0;border-bottom:2px solid currentColor;align-items:baseline}
+.cal b{font-family:var(--f-display);font-size:.8rem;font-weight:800;text-transform:uppercase}
+.cal span{min-width:0}
+.cal small{display:block;opacity:.75;font-size:.8rem}
+.sum{background:var(--paper);color:var(--ink);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px;transform:rotate(-1.5deg);box-shadow:8px 8px 0 var(--ink)}
+.sum .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sum .who{font-family:var(--f-display);font-weight:900;font-size:1.5rem;line-height:1;overflow-wrap:anywhere;min-width:0}
+.sum .pill{background:var(--orange);color:var(--ink);font-family:var(--f-display);font-weight:800;font-size:.7rem;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.sum .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sum .k{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;opacity:.6}
+.sum .v{font-family:var(--f-display);font-weight:800;font-size:1.05rem;line-height:1.1}
+.sum .big{grid-column:1/3;background:var(--lime);border-radius:14px;padding:12px}
+.sum .big .v{font-size:1.6rem}
+.sum ol{margin:4px 0 0;padding-left:1.2em;font-weight:700}
+.row{display:flex;gap:10px}
+.row .btn{flex:1}
+.toast{font-weight:700;text-align:center;min-height:1.4em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+<main id="stage" aria-live="polite"></main>
+
+<script>
+(function(){
+const stage=document.getElementById("stage");
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const THEMES={
+  orange:["var(--orange)","var(--ink)","var(--pink)","var(--lime)"],
+  lime:["var(--lime)","var(--ink)","var(--orange)","var(--cobalt)"],
+  pink:["var(--pink)","var(--ink)","var(--cobalt)","var(--orange)"],
+  cobalt:["var(--cobalt)","var(--paper)","var(--pink)","var(--lime)"],
+  ink:["var(--ink)","var(--paper)","var(--orange)","var(--cobalt)"],
+  green:["var(--green)","var(--paper)","var(--lime)","var(--pink)"]
+};
+function theme(t){const v=THEMES[t];stage.style.setProperty("--bg",v[0]);stage.style.setProperty("--fg",v[1]);stage.style.setProperty("--blob1",v[2]);stage.style.setProperty("--blob2",v[3])}
+function render(html,t){theme(t);stage.innerHTML=html;window.scrollTo(0,0)}
+
+/* ---------- domande: 4 calendario, 4 balfolk, 2 brani da riconoscere, 2 di riserva ----------
+   Le domande "brano" usano un MP3 nella cartella audio/. Se il file manca, al suo posto
+   entra una domanda di riserva, così il quiz ha sempre 10 domande. */
+const Q=[
+  {k:"Calendario",q:"Chi ha aperto la stagione Balticinum sabato 3 ottobre?",a:"Tarantargia",w:["Ballaveu","Chemin de Fer","Duo ThouxAzun"],n:"Tarantargia, con lo stage di danze del Sud di Chiara Garuglieri. Partenza col botto."},
+  {k:"Calendario",q:"Il 21 novembre con Ballaveu c'era uno stage di danze di quale regione?",a:"Catalogna",w:["Guascogna","Paesi Baschi","Bretagna"],n:"Catalogna, con Patri Garcia e Xavier Rota."},
+  {k:"Calendario",q:"Chi apre il 2027 di Balticinum, venerdì 22 gennaio?",a:"Filippo Gambetta",w:["Duo Valla-Scurati","Patxi eta Konpania","Tarantargia"],n:"Filippo Gambetta e il suo organetto. Segna in agenda."},
+  {k:"Calendario",q:"Dove si balla il 5 giugno 2027 con Gérard Godon?",a:"Cascina Bosco Grande",w:["Circolo ARCI Via d'Acqua","Castello Visconteo","Ponte Coperto"],n:"Cascina Bosco Grande: si chiude la stagione in campagna."},
+  {k:"Balfolk",q:"In che tempo si balla la mazurka balfolk?",a:"3/4",w:["2/4","4/4","6/8"],n:"Tre quarti, come il valzer, ma con quel respiro sul terzo tempo."},
+  {k:"Balfolk",q:"Cosa succede alla fine di ogni giro di chapelloise?",a:"Si cambia partner",w:["Si cambia verso","Si applaude il musicista","Si fa una pausa al bar"],n:"Si cambia partner. Anche se ti stavi trovando benissimo."},
+  {k:"Balfolk",q:"Da quale regione arriva l'an dro?",a:"Bretagna",w:["Alvernia","Provenza","Galizia"],n:"Bretagna. Mignoli agganciati e braccia che vanno avanti e indietro."},
+  {k:"Balfolk",q:"Che cos'è Gennetines?",a:"Il Grand Bal de l'Europe",w:["Un passo di bourrée","Un formaggio dell'Alvernia","Una marca di scarpe da ballo"],n:"Il Grand Bal de l'Europe: una settimana di bal a luglio, nel centro della Francia."},
+  {k:"Brano",audio:"audio/brano1.mp3",q:"Ascolta: chi sta suonando?",a:"Ciac Boum e François Robin",w:["Chemin de Fer","Ballaveu","Filippo Gambetta"],n:"Ciac Boum con François Robin, \"Maraîchines\": musica del Marais vendéen."},
+  {k:"Brano",audio:"audio/brano2.mp3",q:"Ascolta: in che lingua stanno cantando?",a:"Occitano",w:["Catalano","Bretone","Basco"],n:"Occitano: erano le Cocanha con \"Sus la punta de l'espada\"."},
+  {k:"Calendario",riserva:1,q:"Chi suona al Circolo venerdì 11 dicembre?",a:"Chemin de Fer",w:["Filippo Gambetta","Aérokorda","Gérard Godon"],n:"I Chemin de Fer. Il treno è passato, speriamo tu fossi a bordo."},
+  {k:"Balfolk",riserva:1,q:"Quale strumento ha una ruota che sfrega le corde?",a:"La ghironda",w:["La cornamusa","L'organetto","La nyckelharpa"],n:"La ghironda. La nyckelharpa invece si suona con l'archetto."}
+];
+/* carica gli MP3 come blob; quelli che mancano vengono sostituiti dalle riserve */
+const audioUrl={};
+const audioReady=Promise.all(Q.filter(q=>q.audio).map(async q=>{
+  try{const r=await fetch(q.audio);if(!r.ok)throw 0;const b=await r.blob();if(!b.size)throw 0;audioUrl[q.audio]=URL.createObjectURL(b)}catch(e){}
+}));
+function activeQuestions(){
+  const main=Q.filter(q=>!q.riserva&&(!q.audio||audioUrl[q.audio]));
+  const res=Q.filter(q=>q.riserva);
+  while(main.length<10&&res.length)main.push(res.shift());
+  return main.slice(0,10);
+}
+
+/* ---------- titoli per punteggio ---------- */
+const TITLES=[
+  {min:0,d:"Valzer",t:"Sei un base.",x:"Uno-due-tre e ti basta così. Rassicurante, classico, nessuna sorpresa. Va benissimo, davvero.",th:"cobalt"},
+  {min:3,d:"Scottish",t:"Tanto entusiasmo, poca precisione.",x:"Saltelli convinti, direzione a caso. Ma ti stai divertendo, e si vede.",th:"pink"},
+  {min:5,d:"Chapelloise",t:"Un po' di tutto, niente di troppo.",x:"Cambi risposta come cambi partner: spesso e con un sorriso.",th:"lime"},
+  {min:6,d:"Polka",t:"Energia pura.",x:"Precisione discutibile, entusiasmo indiscutibile. Dopo di te serve una sedia.",th:"orange"},
+  {min:7,d:"An Dro",t:"Sai stare nella catena.",x:"Segui il ritmo, trovi il mignolo giusto, non perdi il filo. Affidabile.",th:"green"},
+  {min:8,d:"Mazurka",t:"Occhi chiusi, sai le cose.",x:"Connessione profonda col balfolk. Gli altri ti guardano e prendono appunti.",th:"pink"},
+  {min:9,d:"Polka saltini",t:"Persona molto ricercata.",x:"Ti cercano tutti, nessuno ti regge. Rara, preziosa, leggermente sudata.",th:"orange"},
+  {min:10,d:"Bourrée a tre tempi",t:"Leggenda del bal.",x:"Conti in tre anche quando fai la spesa. Il Circolo dovrebbe intitolarti una sedia.",th:"lime"}
+];
+const DANCES=["Mazurka","Scottish","Chapelloise","Circolo circasso","An dro","Polka","Valzer a 5 tempi","Bourrée","Gavotte","Hanter dro"];
+const ARTISTS=["Tarantargia","Ballaveu","Chemin de Fer"];
+const QUOTES=["\"Ultima danza e vado.\"","\"Questa la so!\"","\"Scusa, era il tuo piede?\"","\"Fanno un'altra mazurka?\"","\"Ho dimenticato il cambio maglietta.\""];
+
+const CAL27=[
+  ["22 gen","Filippo Gambetta","Circolo ARCI Via d'Acqua"],
+  ["12 feb","Duo Valla-Scurati","Circolo ARCI Via d'Acqua"],
+  ["12 mar","Aérokorda","Circolo ARCI Via d'Acqua"],
+  ["17 apr","Patxi eta Konpania","+ stage di danze basche"],
+  ["8 mag","Duo ThouxAzun","+ stage di danze della Guascogna"],
+  ["5 giu","Gérard Godon","Cascina Bosco Grande, + stage"]
+];
+
+let name="",score=0,realScore=0,order=[],answers=[];
+/* regola Nicolò: nomi che iniziano con nico/prof/maestr con più del 70% vengono azzerati */
+function isNico(s){
+  const n=s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  return n.split(/[^a-z]+/).filter(Boolean).some(w=>w.startsWith("nico")||w.startsWith("prof")||w.startsWith("maestr"));
+}
+function finalizeScore(){realScore=score;if(isNico(name)&&realScore>7)score=0}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function hash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+
+/* ---------- intro & nome ---------- */
+function intro(){
+  render(`<div class="screen">
+    <div class="brand">Balticinum · Pavia</div>
+    <h1>Balticinum Wrapped 2026</h1>
+    <p class="lead">Dieci domande sul balfolk e sul calendario Balticinum. Alla fine scopri qual è la tua danza dell'anno.</p>
+    <div class="spacer"></div>
+    <button class="btn" id="go">Inizia</button>
+  </div>`,"orange");
+  document.getElementById("go").onclick=askName;
+}
+function askName(){
+  render(`<form class="screen" id="f" novalidate>
+    <div class="brand">Prima cosa</div>
+    <h2>Come ti chiami in pista?</h2>
+    <label for="name" class="lead">Nome o soprannome</label>
+    <input id="name" maxlength="30" autocomplete="off" placeholder="Es. Re della Mazurka">
+    <div class="err" id="err" hidden>Scrivi un nome per continuare.</div>
+    <div class="spacer"></div>
+    <button class="btn" type="submit">Avanti</button>
+  </form>`,"lime");
+  const i=document.getElementById("name");i.value=name;i.focus();
+  document.getElementById("f").onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v){document.getElementById("err").hidden=false;return}name=v;startQuiz()};
+}
+
+/* ---------- quiz ---------- */
+const QTHEMES=["cobalt","pink","green","orange","lime"];
+async function startQuiz(){score=0;answers=[];await audioReady;order=shuffle(activeQuestions());question(0)}
+let player=null;
+function question(k){
+  const q=order[k];const opts=shuffle([q.a,...q.w]);
+  if(player){player.pause();player=null}
+  render(`<div class="screen">
+    <div class="bars">${order.map((_,i)=>`<i class="${i<=k?"on":""}"></i>`).join("")}</div>
+    <div class="qnum"><span>Domanda ${k+1} di ${order.length}</span><span class="tag">${esc(q.k)}</span></div>
+    <h2>${esc(q.q)}</h2>
+    ${q.audio?`<button class="play" id="play" aria-label="Ascolta il brano"><span class="ico">▶</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="plabel">Ascolta il brano</span></button>`:""}
+    <div class="opts">${opts.map(o=>`<button class="opt" data-v="${esc(o)}"><span>${esc(o)}</span><span class="mk"></span></button>`).join("")}</div>
+    <p class="note" id="note" hidden></p>
+    <div class="spacer"></div>
+    <button class="btn" id="next" hidden>${k<order.length-1?"Prossima domanda":"Scopri il tuo Wrapped"}</button>
+  </div>`,QTHEMES[k%QTHEMES.length]);
+  if(q.audio){
+    player=new Audio(audioUrl[q.audio]);
+    const pb=document.getElementById("play"),lab=document.getElementById("plabel");
+    const sync=()=>{const on=!player.paused;pb.classList.toggle("on",on);pb.querySelector(".ico").textContent=on?"❚❚":"▶";lab.textContent=on?"In ascolto…":"Ascolta il brano"};
+    pb.onclick=()=>{player.paused?player.play().catch(()=>{}):player.pause()};
+    /* dissolvenza di 0,8 s all'inizio e alla fine del clip */
+    player.ontimeupdate=()=>{const t=player.currentTime,d=player.duration||12;player.volume=Math.max(0,Math.min(1,t/0.8,(d-t)/0.8))};
+    player.onplay=sync;player.onpause=sync;player.onended=sync;
+  }
+  stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.v===q.a;if(ok)score++;answers.push(ok);
+    stage.querySelectorAll(".opt").forEach(x=>{x.disabled=true;
+      if(x.dataset.v===q.a){x.classList.add("right");x.querySelector(".mk").textContent="✓"}
+      else if(x===b){x.classList.add("wrong");x.querySelector(".mk").textContent="✗"}
+      else x.classList.add("dim")});
+    const n=document.getElementById("note");n.textContent=(ok?"Giusto! ":"No! ")+q.n;n.hidden=false;
+    const nx=document.getElementById("next");nx.hidden=false;nx.focus();
+    nx.onclick=()=>{if(player){player.pause();player=null}if(k<order.length-1)question(k+1);else{finalizeScore();story(0)}};
+  });
+}
+
+/* ---------- storie finali ---------- */
+function tier(){let t=TITLES[0];for(const x of TITLES)if(score>=x.min)t=x;return t}
+const STORIES=[s0,s1,s2,s3,s4,s5];
+function frame(i,inner,t){
+  render(`<div class="screen tapzone" id="tap">
+    <div class="bars">${STORIES.map((_,j)=>`<i class="${j<=i?"on":""}"></i>`).join("")}</div>
+    ${inner}
+  </div>`,t);
+  if(i<STORIES.length-1){
+    const tap=document.getElementById("tap");
+    tap.insertAdjacentHTML("beforeend",`<div class="hint">Tocca per andare avanti</div>`);
+    tap.onclick=e=>{if(e.target.closest("button"))return;story(i+1)};
+  }
+}
+function story(i){STORIES[i](i)}
+function s0(i){frame(i,`<div class="brand">Balticinum Wrapped 2026</div><div class="spacer"></div><h1>${esc(name)},</h1><p class="lead" style="font-size:1.4rem;font-weight:800">il 2026 è stato un anno di balli. Vediamo com'è andata.</p><div class="spacer"></div>`,"ink")}
+async function s1(i){
+  frame(i,`<div class="brand">Il tuo punteggio</div><div class="spacer"></div><p class="lead">Hai risposto giusto a</p><div class="huge" id="cnt">0<small>/10</small></div><p class="lead" id="cm"></p><div class="spacer"></div>`,"cobalt");
+  const el=document.getElementById("cnt");
+  for(let n=0;n<=realScore;n++){if(!el.isConnected)return;el.innerHTML=n+"<small>/10</small>";await sleep(120)}
+  const m=document.getElementById("cm");
+  if(score!==realScore){
+    await sleep(900);if(!el.isConnected)return;
+    if(m)m.textContent="Un momento, il sistema sta verificando…";
+    await sleep(1400);if(!el.isConnected)return;
+    el.innerHTML=`<s style="opacity:.5">${realScore}</s> 0<small>/10</small>`;
+    if(m)m.textContent=`Punteggio annullato. Troppo preparato per essere vero, ${name}: il regolamento Balticinum non lo consente.`;
+    return;
+  }
+  if(m)m.textContent=score>=8?"Chiaramente non perdi un bal.":score>=5?"Né troppo, né troppo poco. Come una mazurka media.":"Forse eri al bancone durante le serate.";
+}
+function s2(i){
+  const calTot=order.filter(q=>q.k==="Calendario").length;
+  const cal=answers.filter((ok,k)=>ok&&order[k].k==="Calendario").length;
+  const mins=2300+score*611+hash(name)%400;
+  const pct=Math.min(99,18+score*8+hash(name)%5);
+  frame(i,`<div class="brand">I tuoi numeri</div><div class="spacer"></div>
+    <div><div class="huge" style="font-size:clamp(3.4rem,18vw,5rem)">${mins.toLocaleString("it-IT")}</div><p class="lead"><b>minuti di mazurka</b> stimati nel 2026. Non chiederci come li abbiamo calcolati.</p></div>
+    <div><div class="huge" style="font-size:clamp(3.4rem,18vw,5rem)">${cal}/${calTot}</div><p class="lead">domande sul calendario Balticinum azzeccate.</p></div>
+    <p class="lead">Sei più preparato del <b>${pct}%</b> dei ballerini di Pavia. Più o meno.</p><div class="spacer"></div>`,"green");
+}
+function s3(i){
+  const t=tier();
+  frame(i,`<div class="brand">La tua danza del 2026 è…</div><div class="spacer"></div><div class="dance">${esc(t.d)}</div><h2>${esc(t.t)}</h2><p class="lead">${esc(t.x)}</p><div class="spacer"></div>`,t.th);
+}
+function s4(i){
+  frame(i,`<div class="brand">Non è finita</div><h2>Ci vediamo nel 2027</h2>
+    <div class="cal">${CAL27.map(c=>`<div><b>${c[0]}</b><span>${esc(c[1])}<small>${esc(c[2])}</small></span></div>`).join("")}</div>
+    <p class="lead">Cena alle 20:00, concerto alle 21:30. Prenota quando aprono le iscrizioni.</p>`,"orange");
+}
+function s5(i){
+  const t=tier(),h=hash(name);
+  const top=[t.d,...shuffle(DANCES.filter(d=>d!==t.d))].slice(0,3);
+  frame(i,`<div class="brand">Il tuo riepilogo</div>
+    <div class="sum" id="sum">
+      <div class="top"><div class="who">${esc(name)}</div><div class="pill">Wrapped 2026</div></div>
+      <div class="grid">
+        <div class="big"><div class="k">Danza dell'anno</div><div class="v">${esc(t.d)}</div><div>${esc(t.t)}</div></div>
+        <div><div class="k">Punteggio</div><div class="v">${score}/10</div></div>
+        <div><div class="k">Artista del cuore</div><div class="v">${esc(ARTISTS[h%ARTISTS.length])}</div></div>
+        <div><div class="k">Top 3 danze</div><ol>${top.map(d=>`<li>${esc(d)}</li>`).join("")}</ol></div>
+        <div><div class="k">Frase dell'anno</div><div class="v" style="font-size:.9rem">${esc(QUOTES[h%QUOTES.length])}</div></div>
+      </div>
+      <div class="k">Balticinum · Circolo ARCI Via d'Acqua, Pavia</div>
+    </div>
+    <p class="hint" style="opacity:.85">Fai uno screenshot e mandalo al gruppo.</p>
+    <div class="row"><button class="btn" id="copy">Copia il risultato</button><button class="btn alt" id="again">Rifai il quiz</button></div>
+    <div class="toast" id="toast"></div>`,"pink");
+  const txt=`Il mio Balticinum Wrapped 2026: ${score}/10. La mia danza dell'anno è: ${t.d}. ${t.t}`;
+  document.getElementById("copy").onclick=()=>{
+    const done=m=>document.getElementById("toast").textContent=m;
+    try{navigator.clipboard.writeText(txt).then(()=>done("Copiato! Incollalo dove vuoi."),()=>done(txt))}catch(e){done(txt)}
+  };
+  document.getElementById("again").onclick=startQuiz;
+}
+
+intro();
+})();
+</script>
+</body></html>
