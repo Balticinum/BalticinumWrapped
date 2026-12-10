@@ -100,6 +100,18 @@ input#name::placeholder{color:inherit;opacity:.4}
 .shot .btn{background:#fff;color:#111}
 .shot .btn.alt{background:transparent;color:#fff}
 .shot p{margin:0;font-weight:700;text-align:center}
+.soul{display:flex;flex-direction:column;gap:10px}
+.soul .card{background:rgba(0,0,0,.14);border-radius:16px;padding:12px 14px}
+.soul .card b{font-family:var(--f-display);font-weight:800}
+.soulid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.soulid .w{grid-column:1/3}
+.soulid .k{display:block;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;opacity:.65}
+.soulid b{font-size:1.15rem;line-height:1.1}
+.soulid small{font-size:.85rem;opacity:.8;white-space:nowrap}
+.next{background:var(--ink);color:var(--paper);border-radius:18px;padding:14px 16px;transform:rotate(1deg);box-shadow:6px 6px 0 rgba(0,0,0,.25)}
+.next .k{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;opacity:.7}
+.next .v{font-family:var(--f-display);font-weight:900;font-size:1.35rem;line-height:1.05;margin:4px 0}
+.next p{margin:0;font-size:.9rem}
 .toast{font-weight:700;text-align:center;min-height:1.4em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -253,7 +265,7 @@ function question(k){
 
 /* ---------- storie finali ---------- */
 function tier(){let t=TITLES[0];for(const x of TITLES)if(score>=x.min)t=x;return t}
-const STORIES=[s0,s1,s2,s3,s4,s5];
+const STORIES=[s0,s1,s2,s3,sSoul,s4,s5];
 function frame(i,inner,t){
   render(`<div class="screen tapzone" id="tap">
     <div class="bars">${STORIES.map((_,j)=>`<i class="${j<=i?"on":""}"></i>`).join("")}</div>
@@ -346,6 +358,39 @@ function s2(i){
 function s3(i){
   const t=tier();
   frame(i,`<div class="brand">La tua danza del 2026 è…</div><div class="spacer"></div><img class="logo logo-sticker" src="logo.png" alt="Balticinum"><div class="dance">${esc(t.d)}</div><h2>${esc(t.t)}</h2><p class="lead">${esc(t.x)}</p><div class="spacer"></div>`,t.th);
+}
+/* parodia dell'"anima gemella musicale" di Spotify: tutto inventato, stabile per lo stesso nome */
+const SOUL_CITIES=[["Belsedere (SI)",330],["Paperino (PO)",250],["Bastardo (PG)",450],["Calcio (BG)",70],["Orgiano (VI)",230],["Pizzo (VV)",1050],["Gallina (SI)",380],["Ulan Bator",7300],["Isole Svalbard",3600],["Ushuaia",13900],["Lapponia, dietro la seconda renna",2900],["Gennetines, tenda 47",750]];
+const SOUL_SIGNS=["Ariete","Toro","Gemelli","Cancro","Leone","Vergine","Bilancia","Scorpione","Sagittario","Capricorno","Acquario","Pesci"];
+const SOUL_SWEETS=["Tiramisù","Torta Paradiso","Crêpe al caramello salato","Kouign-amann","Cannolo siciliano","Far breton","Panettone (anche a luglio)","Babà al rum","Crema catalana","Pastel de nata","Bignè alla crema","Gâteau basque"];
+const SOUL_HABITS=["balla la mazurka a occhi chiusi anche al supermercato","porta sempre un ventaglio di riserva","conosce a memoria il calendario Balticinum fino al 2031","cambia maglietta ogni tre danze","ha imparato l'an dro guardando un tutorial in bretone","arriva per la cena e se ne va all'ultimo bis"];
+function sSoul(i){
+  const h=hash(name+"♥");
+  const [city,dist]=SOUL_CITIES[Math.floor(Math.random()*SOUL_CITIES.length)];
+  const age=18+(h>>>3)%33;
+  const sign=SOUL_SIGNS[(h>>>7)%SOUL_SIGNS.length];
+  const sweet=SOUL_SWEETS[(h>>>15)%SOUL_SWEETS.length];
+  const match=87+(h>>>5)%13;
+  const km=String(dist+Math.floor(Math.random()*40)).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+  const dances=40+(h>>>11)%160;
+  const habit=SOUL_HABITS[(h>>>13)%SOUL_HABITS.length];
+  frame(i,`<div class="brand">La tua anima gemella del bal</div>
+    <div class="soul">
+      <div><div class="huge" style="font-size:clamp(4rem,22vw,6rem)">${match}%</div><p class="lead" style="margin:0">di compatibilità coreutica. L'algoritmo non sbaglia (quasi) mai.</p></div>
+      <div class="card soulid">
+        <div><span class="k">Età</span><b>${age} anni</b></div>
+        <div><span class="k">Segno</span><b>${sign}</b></div>
+        <div class="w"><span class="k">Vive a</span><b>${esc(city)}</b> <small>a ${km} km da te</small></div>
+        <div class="w"><span class="k">Dolce preferito</span><b>${esc(sweet)}</b></div>
+      </div>
+      <div class="card">Nel 2026 avete ballato <b>${dances} danze</b> uguali, nello stesso momento, senza mai incontrarvi. Inoltre ${esc(habit)}.</div>
+    </div>
+    <div class="next">
+      <div class="k">Nel suo calendario, il prossimo appuntamento è</div>
+      <div class="v">Filippo Gambetta in concerto</div>
+      <p><b>Venerdì 22 gennaio 2027</b> · Circolo ARCI Via d'Acqua, Pavia</p>
+      <p>Cena alle 20:00, concerto a ballo alle 21:30. Coincidenza? Non crediamo. Save the date!</p>
+    </div>`,"lime");
 }
 function s4(i){
   frame(i,`<div class="brand">Non è finita</div><h2>Ci vediamo nel 2027</h2>
