@@ -3,6 +3,7 @@
 <title>Balticinum Wrapped 2026</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="logo.png">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=Inter:wght@400;600;800&display=swap">
 <style>
@@ -88,6 +89,17 @@ input#name::placeholder{color:inherit;opacity:.4}
 .sum ol{margin:4px 0 0;padding-left:1.2em;font-weight:700}
 .row{display:flex;gap:10px}
 .row .btn{flex:1}
+.snap{position:absolute;top:16px;right:0;z-index:3;width:42px;height:42px;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;padding:0}
+.snap svg{width:22px;height:22px}
+.snap:active{transform:scale(.92)}
+.snap:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.screen.has-snap .brand{padding-right:52px}
+.shot{position:fixed;inset:0;z-index:50;background:rgba(10,10,20,.92);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;animation:in .3s ease}
+.shot img{max-width:min(100%,360px);max-height:68vh;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.5);-webkit-touch-callout:default;user-select:auto}
+.shot .row{width:min(100%,360px)}
+.shot .btn{background:#fff;color:#111}
+.shot .btn.alt{background:transparent;color:#fff}
+.shot p{margin:0;font-weight:700;text-align:center}
 .toast{font-weight:700;text-align:center;min-height:1.4em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -247,6 +259,9 @@ function frame(i,inner,t){
     <div class="bars">${STORIES.map((_,j)=>`<i class="${j<=i?"on":""}"></i>`).join("")}</div>
     ${inner}
   </div>`,t);
+  const scr=document.getElementById("tap");scr.classList.add("has-snap");
+  scr.insertAdjacentHTML("afterbegin",`<button class="snap" id="snap" aria-label="Salva un'immagine di questa pagina" title="Snapshot">${CAM}</button>`);
+  document.getElementById("snap").onclick=e=>{e.stopPropagation();snapshot(i)};
   if(i<STORIES.length-1){
     const tap=document.getElementById("tap");
     tap.insertAdjacentHTML("beforeend",`<div class="hint">Tocca per andare avanti</div>`);
@@ -254,6 +269,54 @@ function frame(i,inner,t){
   }
 }
 function story(i){STORIES[i](i)}
+const CAM=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>`;
+/* html2canvas non conosce clip-path: preparo una versione del logo già ritagliata a cerchio */
+let roundLogo=null;
+function getRoundLogo(){
+  if(roundLogo)return roundLogo;
+  return roundLogo=new Promise(res=>{const im=new Image();im.onload=()=>{const n=im.naturalWidth,c=document.createElement("canvas");c.width=c.height=n;const g=c.getContext("2d");g.beginPath();g.arc(n/2,n/2,n*.44,0,Math.PI*2);g.clip();g.drawImage(im,0,0,n,n);res(c.toDataURL("image/png"))};im.onerror=()=>res(null);im.src="logo.png"});
+}
+let snapping=false;
+async function snapshot(i){
+  if(snapping)return;
+  const st=document.getElementById("stage");
+  if(!window.html2canvas){shotUI(null);return}
+  snapping=true;
+  try{
+    const logo=await getRoundLogo();
+    const bg=getComputedStyle(st).backgroundColor;
+    const canvas=await html2canvas(st,{backgroundColor:bg,scale:Math.min(2,window.devicePixelRatio||1),useCORS:true,logging:false,
+      onclone:d=>{
+        d.querySelectorAll(".snap,.hint,.row,.toast").forEach(e=>e.remove());
+        d.querySelectorAll("*").forEach(e=>{e.style.animation="none"});
+        if(logo)d.querySelectorAll("img.logo").forEach(im=>{im.src=logo;im.style.clipPath="none"});
+        const w=d.createElement("div");w.textContent="Balticinum Wrapped 2026";
+        w.style.cssText="position:relative;z-index:1;text-align:center;font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin-top:14px";
+        d.getElementById("stage").appendChild(w);
+      }});
+    canvas.toBlob(b=>{snapping=false;shotUI(b)},"image/png");
+  }catch(e){snapping=false;shotUI(null)}
+}
+function shotUI(blob){
+  const o=document.createElement("div");o.className="shot";o.setAttribute("role","dialog");o.setAttribute("aria-label","Snapshot");
+  const close=()=>{o.remove();if(url)URL.revokeObjectURL(url)};
+  let url=null;
+  if(!blob){
+    o.innerHTML=`<p>Non riesco a creare l'immagine qui. Fai uno screenshot del telefono.</p><button class="btn alt" style="max-width:360px">Chiudi</button>`;
+    o.querySelector("button").onclick=close;document.body.appendChild(o);return;
+  }
+  url=URL.createObjectURL(blob);
+  const file=new File([blob],"balticinum-wrapped-2026.png",{type:"image/png"});
+  const canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+  o.innerHTML=`<img alt="Snapshot della pagina" src="${url}">
+    <p>Tieni premuto sull'immagine per salvarla${canShare?", oppure condividila":""}.</p>
+    <div class="row">${canShare?`<button class="btn" id="sh">Condividi</button>`:`<a class="btn" id="dl" href="${url}" download="balticinum-wrapped-2026.png" style="text-align:center;text-decoration:none">Scarica</a>`}<button class="btn alt" id="cl">Chiudi</button></div>`;
+  document.body.appendChild(o);
+  o.querySelector("#cl").onclick=close;
+  o.onclick=e=>{if(e.target===o)close()};
+  const sh=o.querySelector("#sh");
+  if(sh)sh.onclick=()=>navigator.share({files:[file],text:`Il mio Balticinum Wrapped 2026: ${score}/10. La mia danza dell'anno è: ${tier().d}.`}).catch(()=>{});
+}
 function s0(i){frame(i,`<div class="brand">Balticinum Wrapped 2026</div><div class="spacer"></div><h1>${esc(name)},</h1><p class="lead" style="font-size:1.4rem;font-weight:800">il 2026 è stato un anno di balli. Vediamo com'è andata.</p><div class="spacer"></div>`,"ink")}
 async function s1(i){
   frame(i,`<div class="brand">Il tuo punteggio</div><div class="spacer"></div><p class="lead">Hai risposto giusto a</p><div class="huge" id="cnt">0<small>/10</small></div><p class="lead" id="cm"></p><div class="spacer"></div>`,"cobalt");
@@ -304,7 +367,7 @@ function s5(i){
       </div>
       <div class="k">Balticinum · Circolo ARCI Via d'Acqua, Pavia</div>
     </div>
-    <p class="hint" style="opacity:.85">Fai uno screenshot e mandalo al gruppo.</p>
+    <p class="hint" style="opacity:.85">Tocca la fotocamera in alto per salvare l'immagine e mandala al gruppo.</p>
     <div class="row"><button class="btn" id="copy">Copia il risultato</button><button class="btn alt" id="again">Rifai il quiz</button></div>
     <div class="toast" id="toast"></div>`,"pink");
   const txt=`Il mio Balticinum Wrapped 2026: ${score}/10. La mia danza dell'anno è: ${t.d}. ${t.t}`;
