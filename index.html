@@ -114,14 +114,14 @@ function render(html,t){theme(t);stage.innerHTML=html;window.scrollTo(0,0)}
    Le domande "brano" usano un MP3 nella cartella audio/. Se il file manca, al suo posto
    entra una domanda di riserva, così il quiz ha sempre 10 domande. */
 const Q=[
-  {k:"Calendario",q:"Chi ha aperto la stagione Balticinum sabato 3 ottobre?",a:"Tarantargia",w:["Ballaveu","Chemin de Fer","Duo ThouxAzun"],n:"Tarantargia, con lo stage di danze del Sud di Chiara Garuglieri. Partenza col botto."},
-  {k:"Calendario",q:"Il 21 novembre con Ballaveu c'era uno stage di danze di quale regione?",a:"Catalogna",w:["Guascogna","Paesi Baschi","Bretagna"],n:"Catalogna, con Patri Garcia e Xavier Rota."},
-  {k:"Calendario",q:"Chi apre il 2027 di Balticinum, venerdì 22 gennaio?",a:"Filippo Gambetta",w:["Duo Valla-Scurati","Patxi eta Konpania","Tarantargia"],n:"Filippo Gambetta e il suo organetto. Segna in agenda."},
-  {k:"Calendario",q:"Dove si balla il 5 giugno 2027 con Gérard Godon?",a:"Cascina Bosco Grande",w:["Circolo ARCI Via d'Acqua","Castello Visconteo","Ponte Coperto"],n:"Cascina Bosco Grande: si chiude la stagione in campagna."},
-  {k:"Balfolk",q:"In che tempo si balla la mazurka balfolk?",a:"3/4",w:["2/4","4/4","6/8"],n:"Tre quarti, come il valzer, ma con quel respiro sul terzo tempo."},
+  {k:"Calendario",q:"Se senti dal palco gridare “Erdizka” stai per ballare…",a:"I salti baschi",w:["Il ballu tundu","La lambada","Le resiane"],n:"Erdizka Lauetan!!!"},
+  {k:"Calendario",q:"Da che regione provengono i Ballaveu?",a:"Catalogna",w:["Guascogna","Paesi Baschi","Molise"],n:"Catalogna, e sono Patri Garcia e Xavier Rota."},
+  {k:"Calendario",q:"Quale strumento ad ancia doppia domina le serate 4P?",a:"Il piffero",w:["L'oboe","Il flauto","Il didgeridoo"],n:"È il piffero il vero re delle Quattro Province!"},
+  {k:"Calendario",dopo:"audio/brano1.mp3",q:"Di che colore sono gli occhiali di Christian Pacher dei Ciac Boum?",a:"Rossi",w:["Neri","Blu","Turchese"],n:"Questa era difficile. Vale 100 punti Folk-aura!"},
+  {k:"Balfolk",q:"In che tempo si balla la mazurka francese?",a:"3/4",w:["2/4","4/4","6/8"],n:"Un, deux, trois, Ma-zur-ka."},
   {k:"Balfolk",q:"Cosa succede alla fine di ogni giro di chapelloise?",a:"Si cambia partner",w:["Si cambia verso","Si applaude il musicista","Si fa una pausa al bar"],n:"Si cambia partner. Anche se ti stavi trovando benissimo."},
-  {k:"Balfolk",q:"Da quale regione arriva l'an dro?",a:"Bretagna",w:["Alvernia","Provenza","Galizia"],n:"Bretagna. Mignoli agganciati e braccia che vanno avanti e indietro."},
-  {k:"Balfolk",q:"Che cos'è Gennetines?",a:"Il Grand Bal de l'Europe",w:["Un passo di bourrée","Un formaggio dell'Alvernia","Una marca di scarpe da ballo"],n:"Il Grand Bal de l'Europe: una settimana di bal a luglio, nel centro della Francia."},
+  {k:"Balfolk",q:"Da quale regione arriva l'an dro?",a:"Bretagna",w:["Alvernia","Provenza","Molise"],n:"Bretagna. Mignoli agganciati e braccia che vanno avanti e indietro."},
+  {k:"Balfolk",q:"Che cos'è Gennetines?",a:"Il Grand Bal de l'Europe",w:["Un passo di bourrée","Un formaggio dell'Alvernia","Una marca di scarpe da ballo"],n:"Il Grand Bal de l'Europe: 14 giorni di delirio puro!"},
   {k:"Brano",audio:"audio/brano1.mp3",q:"Ascolta: chi sta suonando?",a:"Ciac Boum e François Robin",w:["Chemin de Fer","Ballaveu","Filippo Gambetta"],n:"Ciac Boum con François Robin, \"Maraîchines\": musica del Marais vendéen."},
   {k:"Brano",audio:"audio/brano2.mp3",q:"Ascolta: in che lingua stanno cantando?",a:"Occitano",w:["Catalano","Bretone","Basco"],n:"Occitano: erano le Cocanha con \"Sus la punta de l'espada\"."},
   {k:"Calendario",riserva:1,q:"Chi suona al Circolo venerdì 11 dicembre?",a:"Chemin de Fer",w:["Filippo Gambetta","Aérokorda","Gérard Godon"],n:"I Chemin de Fer. Il treno è passato, speriamo tu fossi a bordo."},
@@ -148,7 +148,7 @@ const TITLES=[
   {min:7,d:"An Dro",t:"Sai stare nella catena.",x:"Segui il ritmo, trovi il mignolo giusto, non perdi il filo. Affidabile.",th:"green"},
   {min:8,d:"Mazurka",t:"Occhi chiusi, sai le cose.",x:"Connessione profonda col balfolk. Gli altri ti guardano e prendono appunti.",th:"pink"},
   {min:9,d:"Polka saltini",t:"Persona molto ricercata.",x:"Ti cercano tutti, nessuno ti regge. Rara, preziosa, leggermente sudata.",th:"orange"},
-  {min:10,d:"Bourrée a tre tempi",t:"Leggenda del bal.",x:"Conti in tre anche quando fai la spesa. Il Circolo dovrebbe intitolarti una sedia.",th:"lime"}
+  {min:10,d:"Bourrée a tre tempi",t:"Leggenda del bal.",x:"Conti in tre anche quando fai la spesa. Il Circolo Via d'Acqua dovrebbe intitolarti una sedia.",th:"lime"}
 ];
 const DANCES=["Mazurka","Scottish","Chapelloise","Circolo circasso","An dro","Polka","Valzer a 5 tempi","Bourrée","Gavotte","Hanter dro"];
 const ARTISTS=["Tarantargia","Ballaveu","Chemin de Fer"];
@@ -201,7 +201,9 @@ function askName(){
 
 /* ---------- quiz ---------- */
 const QTHEMES=["cobalt","pink","green","orange","lime"];
-async function startQuiz(){score=0;answers=[];await audioReady;order=shuffle(activeQuestions());question(0)}
+async function startQuiz(){score=0;answers=[];await audioReady;order=fixOrder(shuffle(activeQuestions()));question(0)}
+/* una domanda con "dopo" non deve svelare la risposta di un brano: va messa dopo quel brano */
+function fixOrder(o){o.forEach(q=>{if(!q.dopo)return;const i=o.indexOf(q),j=o.findIndex(x=>x.audio===q.dopo);if(j>i){o.splice(i,1);o.splice(j,0,q)}});return o}
 let player=null;
 function question(k){
   const q=order[k];const opts=shuffle([q.a,...q.w]);
